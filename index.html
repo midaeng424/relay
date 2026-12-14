@@ -47,7 +47,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <div class="dday" id="dday"></div>
 </header>
 <section class="prog" aria-label="신청 현황">
-  <div class="row"><span><b id="filled">0</b> / <span id="total">105</span>칸 채워졌어요</span><span id="pct" style="font-size:14px;color:var(--sub)">0%</span></div>
+  <div class="row"><span><b id="filled">0</b> / <span id="total">102</span>칸 채워졌어요</span><span id="pct" style="font-size:14px;color:var(--sub)">0%</span></div>
   <div class="bar"><i id="barI"></i></div>
 </section>
 <section class="pray">
@@ -59,7 +59,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <li>페스티벌을 통해 구속사 말씀을 이어갈 새 일꾼이 많이 세워질 수 있도록</li>
       <li>교회의 회복과, 회복을 통해 비전을 더 잘 성취할 수 있도록</li>
     </ol>
-    <p class="note">▶ 12/15 ~ 1/23, 주일 제외<br>▶ 아침·점심·저녁 중 자유롭게 작정<br>▶ 임신 중, 요양 등으로 인한 관리는 금식 대신 식전기도로 참여</p>
+    <p class="note">▶ 12/16 ~ 1/23, 주일 제외<br>▶ 아침·점심·저녁 중 자유롭게 작정<br>▶ 임신 중, 요양 등으로 인한 관리는 금식 대신 식전기도로 참여</p>
   </div>
 </section>
 
@@ -81,7 +81,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .cell.mine .n{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
 </style>
 <section class="cal" aria-label="달력">
-  <div class="calhead"><b style="font-size:16px">12월 15일 – 1월 23일</b>
+  <div class="calhead"><b style="font-size:16px">12월 16일 – 1월 23일</b>
     <span class="legend"><span><i class="dot" style="background:var(--gdot)"></i>채워짐</span><span><i class="dot" style="border:1.5px solid var(--ydot)"></i>빈 시간</span></span></div>
   <div class="grid7"><span class="wd">월</span><span class="wd">화</span><span class="wd">수</span><span class="wd">목</span><span class="wd">금</span><span class="wd">토</span><span class="wd">일</span></div>
   <div class="grid7" id="cal"></div>
@@ -234,7 +234,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const TIMES = ['아침', '점심', '저녁'];
 const DOWS = ['일', '월', '화', '수', '목', '금', '토'];
-const FIRST = new Date(2026, 11, 15), LAST = new Date(2027, 0, 23), FEST = new Date(2027, 0, 24);
+const FIRST = new Date(2026, 11, 16), LAST = new Date(2027, 0, 23), FEST = new Date(2027, 0, 24);
 const keyOf = (d) => (d.getMonth() + 1) + '-' + d.getDate();
 
 // 42 calendar cells from Monday 12/14
