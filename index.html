@@ -59,7 +59,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <li>페스티벌을 통해 구속사 말씀을 이어갈 새 일꾼이 많이 세워질 수 있도록</li>
       <li>교회의 회복과, 회복을 통해 비전을 더 잘 성취할 수 있도록</li>
     </ol>
-    <p class="note">12/15 ~ 1/23, 주일 제외. 아침·점심·저녁 중 자유롭게 작정해요. 임신 중이거나 요양 등으로 컨디션 관리가 필요하면 금식 대신 그 시간 식전기도로 참여해요.</p>
+    <p class="note">▶ 12/15 ~ 1/23, 주일 제외<br>▶ 아침·점심·저녁 중 자유롭게 작정<br>▶ 임신 중, 요양 등으로 인한 관리는 금식 대신 식전기도로 참여</p>
   </div>
 </section>
 
@@ -338,25 +338,51 @@ async function call(body) {
   if (data.error) { const err = new Error(data.error); err.server = true; err.auth = !!data.auth; throw err; }
   return data;
 }
+const norm = (list) => (list || []).map((e) => ({ id: String(e.id), d: String(e.d), s: +e.s, t: e.t === 'p' ? 'p' : 'f', name: String(e.name || ''), mine: !!e.mine }));
 function apply(list) {
-  st.entries = (list || []).map((e) => ({ id: String(e.id), d: String(e.d), s: +e.s, t: e.t === 'p' ? 'p' : 'f', name: String(e.name || ''), mine: !!e.mine }));
-  st.ready = true; if ($('notice').dataset.err) setNotice('');
+  st.entries = norm(list);
+  st.ready = true; if ($('notice').dataset.err || $('notice').textContent === '불러오는 중…') setNotice('');
+  try { localStorage.setItem('relay-cache', JSON.stringify(st.entries)); } catch (e) {}
   render();
 }
 const idBody = () => (hasId() ? { name: st.name, birth: st.birth } : {});
+// 서버 요청은 하나씩 차례로 보내고, 기다리는 동안에도 화면은 바로 바뀌어요
+let queue = Promise.resolve(), pending = 0;
+function enqueue(fn) { pending++; const p = queue.then(fn).finally(() => { pending--; }); queue = p.catch(() => {}); return p; }
 async function load() {
-  try { apply((await call({ action: 'list', ...idBody() })).entries); }
-  catch (err) { if (err.auth) { remember('', ''); return load(); } setNotice(err.message === 'API 주소가 아직 설정되지 않았어요' ? err.message : '신청 현황을 불러오지 못했어요. 인터넷 연결을 확인하고 잠시 후 새로고침해 주세요.', true); }
+  if (pending) return;
+  try {
+    const data = await call({ action: 'list', ...idBody() });
+    if (data.names) fillRoster(data.names);
+    if (!pending) apply(data.entries);
+  } catch (err) {
+    if (err.auth) { remember('', ''); return load(); }
+    if (!st.ready) setNotice(err.message === 'API 주소가 아직 설정되지 않았어요' ? err.message : '신청 현황을 불러오지 못했어요. 인터넷 연결을 확인하고 잠시 후 새로고침해 주세요.', true);
+  }
 }
-async function send(body) {
-  if (st.busy) return '잠시만 기다려 주세요';
-  st.busy = true;
-  try { apply((await call(body)).entries); return ''; }
-  catch (err) { if (err.auth && hasId()) remember('', ''); return err.server ? err.message : '저장하지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.'; }
-  finally { st.busy = false; }
+function send(body) {
+  return enqueue(async () => {
+    try { const data = await call(body); if (pending <= 1) apply(data.entries); return ''; }
+    catch (err) { if (err.auth && hasId()) remember('', ''); return err.server ? err.message : '저장하지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.'; }
+  });
 }
-const signup = (slots, t, id) => send({ action: 'signup', ...id, t, slots });
-const cancel = async (ids) => { const m = await send({ action: 'cancel', ...idBody(), ids }); if (m) setNotice(m, true); };
+// 이미 확인된 사람은 화면에 먼저 반영하고, 실패하면 되돌려요
+async function signup(slots, t, id) {
+  if (!(hasId() && id.name === st.name)) return send({ action: 'signup', ...id, t, slots });
+  const before = st.entries;
+  const add = slots.filter((x) => !isMine(x.d, x.s)).map((x, i) => ({ id: 'tmp' + Date.now() + i, d: x.d, s: x.s, t, name: id.name, mine: true }));
+  st.entries = before.map((e) => (e.mine && slots.some((x) => x.d === e.d && x.s === e.s) ? { ...e, t } : e)).concat(add);
+  render();
+  send({ action: 'signup', ...id, t, slots }).then((msg) => { if (msg) { st.entries = before; render(); setNotice(msg, true); } });
+  return '';
+}
+function cancel(ids) {
+  const before = st.entries, real = ids.filter((x) => !String(x).startsWith('tmp'));
+  st.entries = before.filter((e) => !ids.includes(e.id));
+  render();
+  if (!real.length) return;
+  send({ action: 'cancel', ...idBody(), ids: real }).then((msg) => { if (msg) { st.entries = before; render(); setNotice(msg, true); } });
+}
 function remember(n, b) { st.name = n; st.birth = b; try { localStorage.setItem('relay-name', n); localStorage.setItem('relay-birth', b); } catch (e) {} }
 function showId(p) {
   const k = hasId();
@@ -374,17 +400,14 @@ function readId(p, msgEl) {
 for (const b of document.querySelectorAll('[data-change]')) b.addEventListener('click', () => {
   remember('', ''); st.entries = st.entries.map((x) => ({ ...x, mine: false })); render(); showId('s'); showId('m');
 });
-async function loadRoster() {
-  try {
-    const names = (await call({ action: 'roster' })).names || [];
-    for (const sel of document.querySelectorAll('[data-roster]')) {
-      const cur = sel.value;
-      sel.innerHTML = '<option value="">이름을 골라 주세요</option>' + names.map((n) => `<option>${esc(n)}</option>`).join('');
-      sel.value = cur || st.name;
-    }
-  } catch (e) {}
+function fillRoster(names) {
+  try { localStorage.setItem('relay-names', JSON.stringify(names)); } catch (e) {}
+  for (const sel of document.querySelectorAll('[data-roster]')) {
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">이름을 골라 주세요</option>' + names.map((n) => `<option>${esc(n)}</option>`).join('');
+    sel.value = cur || st.name;
+  }
 }
-
 
 // Single sheet
 function openSheet(k, s) {
@@ -408,9 +431,9 @@ $('sForm').addEventListener('submit', async (e) => {
   const id = readId('s', $('sMsg')); if (!id) return;
   const wasKnown = hasId();
   const { k, s } = st.target;
-  $('sGo').disabled = true;
+  $('sGo').disabled = true; $('sGo').textContent = '확인하는 중…';
   const msg = await signup([{ d: k, s }], st.sType, id);
-  $('sGo').disabled = false;
+  $('sGo').disabled = false; $('sGo').textContent = '작정하기';
   if (!msg) { remember(id.name, id.birth); render(); closeSheet(); setNotice(short(k) + ' ' + TIMES[s] + ' 작정했어요. 함께 기도해요!'); }
   else { $('sMsg').textContent = msg; if (wasKnown && !hasId()) showId('s'); }
 });
@@ -472,7 +495,7 @@ $('mGo').addEventListener('click', async () => {
   const id = readId('m', $('mMsg')); if (!id) return;
   const wasKnown = hasId();
   const s = st.mTime, keys = [...st.picked];
-  $('mGo').disabled = true;
+  $('mGo').disabled = true; $('mGo').textContent = '확인하는 중…';
   const msg = await signup(keys.map((k) => ({ d: k, s })), st.mType, id);
   if (!msg) { remember(id.name, id.birth); st.picked.clear(); closeViews(); render(); setNotice(TIMES[s] + ' ' + keys.length + '일 작정했어요. 함께 기도해요!'); }
   else { $('mMsg').textContent = msg; if (wasKnown && !hasId()) showId('m'); renderMulti(); }
@@ -513,9 +536,14 @@ $('mineList').addEventListener('click', (e) => {
 render();
 
 // Load and keep fresh
-loadRoster();
+// 지난번에 본 현황을 먼저 보여 주고, 최신 현황으로 바로 바꿔요
+try {
+  const names = JSON.parse(localStorage.getItem('relay-names') || 'null'); if (Array.isArray(names)) fillRoster(names.map(String));
+  const cached = JSON.parse(localStorage.getItem('relay-cache') || 'null');
+  if (Array.isArray(cached)) { st.entries = norm(cached).filter((e) => !e.id.startsWith('tmp')); st.ready = true; setNotice(''); render(); }
+} catch (e) {}
 load();
-setInterval(() => { if (document.visibilityState === 'visible' && !st.busy) load(); }, 20000);
+setInterval(() => { if (document.visibilityState === 'visible' && !pending) load(); }, 20000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(); });
 }
 </script>
