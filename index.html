@@ -107,6 +107,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 </style>
 <h2 class="dayt" id="dayT"></h2>
 <section class="slots" id="slots" aria-live="polite"></section>
+<button class="big out" id="shareDay" style="gap:8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v13"/><path d="M7 8l5-5 5 5"/></svg><span id="shareLbl">공유하기</span></button>
 </div>
 
 <style>
@@ -312,6 +313,7 @@ function render() {
   }).join('');
 
   $('dayT').textContent = label(st.sel);
+  $('shareLbl').textContent = short(st.sel).replace(' (', '(') + ' 공유하기';
   $('slots').innerHTML = [0, 1, 2].map((s) => {
     const ps = map[st.sel + '|' + s] || [];
     const mine = isMine(st.sel, s);
@@ -334,6 +336,30 @@ $('mtabs').addEventListener('click', (e) => {
   const inMonth = valid.filter((c) => c.m === st.month);
   st.sel = (inMonth.find((c) => c.d >= today) || inMonth[0]).key;
   render();
+});
+// 선택한 날의 담당자를 카톡 등으로 공유 (휴대폰 공유 창 → 카카오톡 선택)
+function dayText(k) {
+  const map = slotMap(), icons = ['🌅', '☀️', '🌙'];
+  const lines = [0, 1, 2].map((s) => {
+    const ps = map[k + '|' + s] || [];
+    return icons[s] + ' ' + TIMES[s] + ': ' + (ps.length ? ps.map((p) => p.name).join(', ') : '아직 비어 있어요 🙏');
+  });
+  return ['[40일 릴레이 금식기도] ' + short(k) + ' 담당', '', ...lines].join('\n');
+}
+function copyText(t) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+  const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove();
+  return ok ? Promise.resolve() : Promise.reject(new Error('copy'));
+}
+$('shareDay').addEventListener('click', async () => {
+  const t = dayText(st.sel);
+  if (navigator.share) {
+    try { await navigator.share({ text: t }); return; }
+    catch (err) { if (err && err.name === 'AbortError') return; }
+  }
+  try { await copyText(t); setNotice('공지 문구를 복사했어요. 카톡방에 붙여넣어 주세요.'); }
+  catch (err) { setNotice('복사하지 못했어요. 다른 브라우저(사파리·크롬)에서 다시 해 주세요.', true); }
 });
 $('cal').addEventListener('click', (e) => {
   const b = e.target.closest('[data-k]'); if (!b) return;
