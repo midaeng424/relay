@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>40일 릴레이 금식기도</title>
+<meta property="og:title" content="40일 릴레이 금식기도">
+<meta property="og:description" content="GRF 청년 구속사 페스티벌을 위한 40일 릴레이 금식기도 · 달력에서 날짜를 눌러 작정해 주세요">
+<meta name="description" content="40일 릴레이 금식기도 신청 페이지입니다. 달력에서 날짜를 눌러 아침·점심·저녁 중 원하는 시간에 금식 또는 식전기도를 작정하고, 여러 날을 한 번에 신청할 수도 있습니다. 화이트 바탕에 초록·노랑·파랑·빨강 파스텔 색의 휴대폰용 신청표, 릴레이 기도 일정표입니다.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#16171A);--ink:light-dark(#1C1C1E,#EDEDEF);--sub:light-dark(#5F6066,#A4A5AB);--card:light-dark(#F6F7F9,#212226);--line:light-dark(#D9DCE2,#3A3B40);
+--gbg:light-dark(#EAF7EE,#1F3326);--gtx:light-dark(#1E6B3C,#9FD9B3);--gdot:#5DBB7F;--gchip:light-dark(#DDF3E4,#264232);
+--ybg:light-dark(#FFF8DB,#33301F);--ytx:light-dark(#7A5A00,#E8CF83);--ybd:light-dark(#EBCB5E,#8A7535);--ydot:#E2B33A;--ycard:light-dark(#FFF5CC,#2E2B1C);
+--bbg:light-dark(#D7E5FF,#22324F);--btx:light-dark(#1F4A99,#B5CCF7);--rbg:light-dark(#FFE0E0,#3D2424);--rtx:light-dark(#B03636,#F0A9A9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--btx);outline-offset:2px}
+.wrap{max-width:480px;margin:0 auto;padding:24px 20px 110px;display:flex;flex-direction:column;gap:16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.top h1{margin:0;font-size:25px;line-height:1.25;letter-spacing:-.3px}
+.top p{margin:4px 0 0;font-size:14px;color:var(--sub)}
+.dday{flex:none;font-size:14px;font-weight:700;color:var(--rtx);background:var(--rbg);padding:6px 12px;border-radius:99px}
+.prog{background:var(--gbg);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.prog .row{display:flex;justify-content:space-between;align-items:baseline}
+.prog b{font-size:22px}.bar{height:10px;background:var(--bg);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gdot);border-radius:99px;transition:width .4s}
+.pray{background:var(--ycard);border-radius:16px;overflow:hidden}
+.pray>button{width:100%;min-height:52px;padding:0 18px;display:flex;align-items:center;gap:10px;font-size:15px;text-align:left}
+.pray>button span:last-child{margin-left:auto;color:var(--ytx);font-weight:500;font-size:14px}
+.pray .body{padding:0 18px 16px;font-size:15px}
+.pray ol{margin:0 0 10px;padding-left:20px}.pray li{margin:4px 0}
+.pray .note{font-size:13px;color:var(--sub);margin:0}
+</style>
+<header class="top">
+  <div><h1>40일 릴레이 금식기도</h1><p>GRF 청년 구속사 페스티벌</p></div>
+  <div class="dday" id="dday"></div>
+</header>
+<section class="prog" aria-label="신청 현황">
+  <div class="row"><span><b id="filled">0</b> / <span id="total">105</span>칸 채워졌어요</span><span id="pct" style="font-size:14px;color:var(--sub)">0%</span></div>
+  <div class="bar"><i id="barI"></i></div>
+</section>
+<section class="pray">
+  <button id="prayBtn" aria-expanded="false" aria-controls="prayBody"><span style="color:var(--sub)">동시각 기도</span><b>새벽 6시 · 밤 10시</b><span id="prayLbl">기도제목 보기</span></button>
+  <div class="body" id="prayBody" hidden>
+    <ol>
+      <li>성공적인 전도로 1000명 행사 참석</li>
+      <li>행사 준비와 진행이 잘 될 수 있도록</li>
+      <li>페스티벌을 통해 구속사 말씀을 이어갈 새 일꾼이 많이 세워질 수 있도록</li>
+      <li>교회의 회복과, 회복을 통해 비전을 더 잘 성취할 수 있도록</li>
+    </ol>
+    <p class="note">▶ 12/15 ~ 1/23, 주일 제외<br>▶ 아침·점심·저녁 중 자유롭게 작정<br>▶ 임신 중, 요양 등으로 인한 관리는 금식 대신 식전기도로 참여</p>
+  </div>
+</section>
+
+<p id="notice" role="status" style="margin:0;font-size:14px;color:var(--sub)">불러오는 중…</p>
+
+<style>
+.cal{background:var(--card);border-radius:16px;padding:16px 10px 14px;display:flex;flex-direction:column;gap:8px}
+.calhead{display:flex;justify-content:space-between;align-items:center;padding:0 6px 4px;gap:8px;flex-wrap:wrap}
+.legend{display:flex;gap:10px;font-size:12px;color:var(--sub)}.legend span{display:flex;align-items:center;gap:4px}
+.dot{width:7px;height:7px;border-radius:99px;display:inline-block;flex:none}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.wd{font-size:12px;color:var(--sub);text-align:center}
+.cell{height:54px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.cell .n{font-size:15px;font-weight:700;line-height:1}.cell .ds{display:flex;gap:3px}
+.cell .ds i{width:6px;height:6px;border-radius:99px;border:1.5px solid var(--ydot)}
+.cell .ds i.on{background:var(--gdot);border-color:var(--gdot)}
+.cell.sel{background:var(--bbg);color:var(--btx)}
+.cell.off{color:light-dark(#C4C4C8,#55565C);font-weight:400}.cell.off .n{font-weight:400}.cell small{font-size:10px}
+.cell.mine .n{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+</style>
+<section class="cal" aria-label="달력">
+  <div class="calhead"><b style="font-size:16px">12월 15일 – 1월 23일</b>
+    <span class="legend"><span><i class="dot" style="background:var(--gdot)"></i>채워짐</span><span><i class="dot" style="border:1.5px solid var(--ydot)"></i>빈 시간</span></span></div>
+  <div class="grid7"><span class="wd">월</span><span class="wd">화</span><span class="wd">수</span><span class="wd">목</span><span class="wd">금</span><span class="wd">토</span><span class="wd">일</span></div>
+  <div class="grid7" id="cal"></div>
+</section>
+
+<style>
+.dayt{font-size:19px;font-weight:700;padding:0 4px;margin:0}
+.slots{display:flex;flex-direction:column;gap:10px}
+.slot{min-height:76px;border-radius:16px;padding:12px 12px 12px 18px;display:flex;align-items:center;gap:14px;background:var(--gbg)}
+.slot.empty{background:var(--ybg);border:2px dashed var(--ybd);padding-left:16px}
+.slot .t{width:40px;flex:none;font-size:17px;font-weight:700}
+.slot .who{flex:1;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:16px}
+.slot.empty .who{color:var(--ytx)}
+.slot .who em{font-style:normal;font-size:12px;color:var(--ytx);background:var(--ybg);padding:1px 6px;border-radius:6px;margin-left:3px}
+.slot .who .me{font-weight:700}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.btn.blue{background:var(--bbg);color:var(--btx)}.btn.white{background:var(--bg);color:var(--gtx);font-weight:500}
+.btn.red{background:var(--rbg);color:var(--rtx);font-weight:500}
+</style>
+<h2 class="dayt" id="dayT"></h2>
+<section class="slots" id="slots" aria-live="polite"></section>
+</div>
+
+<style>
+.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 20px calc(10px + env(safe-area-inset-bottom))}
+.bottom div{max-width:440px;margin:0 auto;display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
+.big{min-height:54px;border-radius:16px;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;width:100%}
+.big.out{border:1.5px solid var(--line)}.big.blue{background:var(--bbg);color:var(--btx)}
+.big:disabled{background:var(--card);color:var(--sub);cursor:default}
+</style>
+<nav class="bottom" id="bottom"><div>
+  <button class="big out" id="goMine">내 작정</button>
+  <button class="big blue" id="goMulti">한번에 작정하기</button>
+</div></nav>
+
+<style>
+.view{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:5}
+.view .wrap{padding-top:12px;gap:18px}
+.vhead{display:flex;align-items:center;gap:4px;margin-left:-12px}
+.vhead h2{margin:0;font-size:20px}
+.back{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.lbl{font-size:15px;font-weight:700;display:block;margin-bottom:8px}
+.field{width:100%;height:50px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;background:var(--bg)}
+.seg{display:grid;gap:6px;background:var(--card);padding:4px;border-radius:12px}
+.seg button{min-height:44px;border-radius:9px;font-size:15px;color:var(--sub)}
+.seg button[aria-pressed=true]{background:var(--bbg);color:var(--btx);font-weight:700}
+.seg.type button[aria-pressed=true]{background:var(--gchip);color:var(--gtx)}
+.hint{font-size:12px;color:var(--sub);margin:8px 0 0}
+.mcell{height:48px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.mcell .n{font-size:15px;font-weight:700;line-height:1}.mcell i{width:5px;height:5px;border-radius:99px}
+.mcell[aria-pressed=true]{background:var(--bbg);color:var(--btx)}
+.mcell.off{color:light-dark(#C4C4C8,#55565C)}.mcell.off .n{font-weight:400}
+.mcell.done{color:var(--gtx);background:var(--gbg)}
+.whd{height:32px;border-radius:8px;font-size:13px;font-weight:500;color:var(--sub)}
+.whd.all{background:var(--bbg);color:var(--btx)}
+.mlist{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mrow{min-height:56px;padding:0 8px 0 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.mrow:last-child{border-bottom:0}
+.tag{font-size:12px;font-weight:500;padding:2px 8px;border-radius:6px;background:var(--gchip);color:var(--gtx)}
+.tag.p{background:var(--ybg);color:var(--ytx)}
+.sum{background:var(--gbg);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+</style>
+
+<section class="view" id="vMulti" hidden aria-label="여러 날 한 번에 작정">
+<div class="wrap">
+  <div class="vhead"><button class="back" data-close aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2>여러 날 한 번에 작정하기</h2></div>
+  <div>
+    <div class="known" id="mKnown"><span style="color:var(--sub);font-size:14px">작정하는 사람</span><b id="mKnownName"></b><button type="button" class="chg" data-change>바꾸기</button></div>
+    <div id="mLogin">
+      <label class="lbl" for="mName">이름</label><select class="field" id="mName" data-roster><option value="">이름을 골라 주세요</option></select>
+      <label class="lbl" for="mBirth" style="margin-top:12px">생년월일 6자리</label><input class="field" id="mBirth" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="예: 940424" autocomplete="off">
+      <p class="hint">처음 한 번만 확인하면 이 휴대폰에서는 자동으로 기억돼요</p>
+    </div>
+  </div>
+  <div><span class="lbl">① 언제 할까요?</span><div class="seg" id="mTime" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div></div>
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="lbl">② 날짜를 눌러 골라 주세요</span><button id="mClear" style="font-size:13px;color:var(--sub);min-height:32px">모두 해제</button></div>
+    <div class="cal" style="padding:12px 10px">
+      <div class="grid7" id="mHeads"></div>
+      <div class="grid7" id="mCal"></div>
+    </div>
+    <p class="hint">요일 이름을 누르면 그 요일이 한 번에 선택돼요 · <span style="color:var(--ydot)">●</span> 아직 비어 있는 날 · 초록 날짜는 이미 작정한 날</p>
+  </div>
+  <div><span class="lbl">③ 참여 방식</span><div class="seg type" id="mType" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-t="f" aria-pressed="true">금식</button><button data-t="p" aria-pressed="false">식전기도</button></div>
+  <p class="hint">임신 중이거나 요양 중이라면 식전기도로 참여해 주세요</p></div>
+  <p id="mMsg" role="status" style="margin:0;font-size:14px;color:var(--rtx)"></p>
+  <button class="big blue" id="mGo"></button>
+</div>
+</section>
+
+<section class="view" id="vMine" hidden aria-label="내 작정">
+<div class="wrap">
+  <div class="vhead"><button class="back" data-close aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 id="mineT">내 작정</h2></div>
+  <form id="who" class="sum" style="background:var(--card)" hidden>
+    <b style="font-size:17px">이름과 생년월일로 내 작정 불러오기</b>
+    <div>
+    <div id="wLogin">
+      <label class="lbl" for="wName">이름</label><select class="field" id="wName" data-roster><option value="">이름을 골라 주세요</option></select>
+      <label class="lbl" for="wBirth" style="margin-top:12px">생년월일 6자리</label><input class="field" id="wBirth" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="예: 940424" autocomplete="off">
+      <p class="hint">처음 한 번만 확인하면 이 휴대폰에서는 자동으로 기억돼요</p>
+    </div>
+  </div>
+    <p id="wMsg" role="status" style="margin:0;font-size:14px;color:var(--rtx)"></p>
+    <button class="big blue" type="submit">불러오기</button>
+  </form>
+  <div class="sum" id="sumBox"><span style="font-size:13px;color:var(--gtx)">다음 작정</span><b id="mineNext" style="font-size:20px"></b><span id="mineCnt" style="font-size:14px;color:var(--gtx)"></span></div>
+  <div class="mlist" id="mineList"></div>
+  <button id="logout" style="min-height:44px;font-size:14px;color:var(--sub)">다른 사람으로 보기</button>
+  <button class="big out" data-close>+ 추가하기</button>
+</div>
+</section>
+
+<style>
+.sheetBg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:480px;max-height:92vh;overflow-y:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:12px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
+.known{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:6px 8px 6px 14px;min-height:52px}
+.known b{font-size:16px}.chg{margin-left:auto;color:var(--btx);font-size:14px;font-weight:500;min-height:44px;padding:0 8px}
+select.field{appearance:auto}
+.sheet .handle{width:40px;height:5px;border-radius:99px;background:var(--line);align-self:center}
+.sheet h3{margin:0;font-size:22px}
+</style>
+<div class="sheetBg" id="sheet" hidden>
+  <form class="sheet" id="sForm" role="dialog" aria-modal="true" aria-labelledby="sT">
+    <div class="handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+      <div><h3 id="sT"></h3><span id="sSub" style="font-size:14px;color:var(--sub)"></span></div>
+      <button type="button" class="back" id="sX" aria-label="닫기" style="margin:-8px -10px 0 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div>
+    <div class="known" id="sKnown"><span style="color:var(--sub);font-size:14px">작정하는 사람</span><b id="sKnownName"></b><button type="button" class="chg" data-change>바꾸기</button></div>
+    <div id="sLogin">
+      <label class="lbl" for="sName">이름</label><select class="field" id="sName" data-roster><option value="">이름을 골라 주세요</option></select>
+      <label class="lbl" for="sBirth" style="margin-top:12px">생년월일 6자리</label><input class="field" id="sBirth" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="예: 940424" autocomplete="off">
+      <p class="hint">처음 한 번만 확인하면 이 휴대폰에서는 자동으로 기억돼요</p>
+    </div>
+  </div>
+    <div><span class="lbl">참여 방식</span><div class="seg type" id="sType" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button type="button" data-t="f" aria-pressed="true">금식</button><button type="button" data-t="p" aria-pressed="false">식전기도</button></div>
+      <p class="hint">임신 중이거나 요양 중이라면 식전기도로 참여해 주세요</p></div>
+    <p id="sMsg" role="status" style="margin:0;font-size:14px;color:var(--rtx)"></p>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button type="submit" class="big blue" id="sGo">작정하기</button>
+      <button type="button" id="sMulti" style="min-height:44px;font-size:14px;font-weight:500;color:var(--btx)">다른 날도 같이 작정하기</button>
+    </div>
+  </form>
+</div>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const TIMES = ['아침', '점심', '저녁'];
+const DOWS = ['일', '월', '화', '수', '목', '금', '토'];
+const FIRST = new Date(2026, 11, 15), LAST = new Date(2027, 0, 23), FEST = new Date(2027, 0, 24);
+const keyOf = (d) => (d.getMonth() + 1) + '-' + d.getDate();
+
+// 42 calendar cells from Monday 12/14
+const cells = [];
+for (let i = 0; i < 42; i++) {
+  const d = new Date(2026, 11, 14 + i);
+  cells.push({ d, key: keyOf(d), m: d.getMonth() + 1, day: d.getDate(), col: (d.getDay() + 6) % 7,
+    sun: d.getDay() === 0, ok: d >= FIRST && d <= LAST && d.getDay() !== 0 });
+}
+const valid = cells.filter((c) => c.ok);
+const byKey = Object.fromEntries(cells.map((c) => [c.key, c]));
+const label = (k) => { const c = byKey[k]; return c.m + '월 ' + c.day + '일 ' + DOWS[c.d.getDay()] + '요일'; };
+const short = (k) => { const c = byKey[k]; return c.m + '/' + c.day + ' (' + DOWS[c.d.getDay()] + ')'; };
+const order = (k) => byKey[k] ? byKey[k].d.getTime() : 0;
+
+const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const st = {
+  entries: [], ready: false, busy: false,
+  sel: (valid.find((c) => c.d >= today) || valid[0]).key,
+  name: '', target: null, sType: 'f', mTime: 1, mType: 'f', picked: new Set()
+};
+// 여기에 Apps Script 웹 앱 주소를 넣어 주세요 (…/exec 로 끝나는 주소)
+const API = 'https://script.google.com/macros/s/AKfycbzppbFKYHp2kV77s6IZzFPxzMiQkfKUC3tMoZL7gmejkm8V0LpTEplP0UpM847KPhuO/exec';
+st.birth = '';
+try { st.name = localStorage.getItem('relay-name') || ''; st.birth = localStorage.getItem('relay-birth') || ''; } catch (e) {}
+const hasId = () => !!(st.name && /^\d{6}$/.test(st.birth));
+
+// D-day
+const dd = Math.round((FEST - today) / 86400000);
+$('dday').textContent = dd > 0 ? '페스티벌 D-' + dd : dd === 0 ? '페스티벌 D-day' : '페스티벌 끝';
+$('total').textContent = valid.length * 3;
+
+$('prayBtn').addEventListener('click', () => {
+  const open = $('prayBody').hidden;
+  $('prayBody').hidden = !open;
+  $('prayBtn').setAttribute('aria-expanded', String(open));
+  $('prayLbl').textContent = open ? '접기' : '기도제목 보기';
+});
+
+// Derived slot map: "key|s" -> [{name,t,mine}]
+function slotMap() {
+  const map = {};
+  for (const e of st.entries) {
+    if (!byKey[e.d] || !byKey[e.d].ok || ![0, 1, 2].includes(e.s)) continue;
+    (map[e.d + '|' + e.s] ||= []).push({ name: e.name || '이름 없음', t: e.t === 'p' ? 'p' : 'f', mine: e.mine });
+  }
+  return map;
+}
+const myItems = () => st.entries.filter((e) => e.mine).sort((a, b) => order(a.d) - order(b.d) || a.s - b.s);
+const isMine = (k, s) => myItems().some((it) => it.d === k && it.s === s);
+
+function render() {
+  const map = slotMap();
+  let filled = 0;
+  for (const c of valid) for (let s = 0; s < 3; s++) if (map[c.key + '|' + s]) filled++;
+  const total = valid.length * 3, pct = Math.round(filled / total * 100);
+  $('filled').textContent = filled; $('pct').textContent = pct + '%'; $('barI').style.width = pct + '%';
+
+  $('cal').innerHTML = cells.map((c) => {
+    const lab = c.m === 1 && c.day === 1 ? '1/1' : c.day;
+    if (!c.ok) return `<div class="cell off"><span class="n">${lab}</span><small>${c.sun && c.d >= FIRST && c.d <= LAST ? '쉼' : ''}</small></div>`;
+    const dots = [0, 1, 2].map((s) => `<i class="${map[c.key + '|' + s] ? 'on' : ''}"></i>`).join('');
+    const mine = myItems().some((it) => it.d === c.key);
+    return `<button class="cell${c.key === st.sel ? ' sel' : ''}${mine ? ' mine' : ''}" data-k="${c.key}" aria-pressed="${c.key === st.sel}" aria-label="${c.m}월 ${c.day}일"><span class="n">${lab}</span><span class="ds">${dots}</span></button>`;
+  }).join('');
+
+  $('dayT').textContent = label(st.sel);
+  $('slots').innerHTML = [0, 1, 2].map((s) => {
+    const ps = map[st.sel + '|' + s] || [];
+    const mine = isMine(st.sel, s);
+    const act = !st.ready ? '' : mine
+      ? `<button class="btn red" data-cancel="${s}">취소</button>`
+      : `<button class="btn ${ps.length ? 'white' : 'blue'}" data-join="${s}">${ps.length ? '함께하기' : '신청'}</button>`;
+    if (!ps.length) return `<div class="slot empty"><span class="t">${TIMES[s]}</span><span class="who">아직 비어 있어요</span>${act}</div>`;
+    const who = ps.map((p) => `<span class="${p.mine ? 'me' : ''}">${esc(p.name)}${p.t === 'p' ? '<em>식전기도</em>' : ''}</span>`).join('');
+    return `<div class="slot"><span class="t">${TIMES[s]}</span><span class="who">${who}</span>${act}</div>`;
+  }).join('');
+
+  $('goMulti').disabled = !st.ready; $('goMine').disabled = !st.ready;
+  if (!$('vMulti').hidden) renderMulti();
+  if (!$('vMine').hidden) renderMine();
+}
+
+$('cal').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-k]'); if (!b) return;
+  st.sel = b.dataset.k; render();
+});
+$('slots').addEventListener('click', (e) => {
+  const j = e.target.closest('[data-join]'), c = e.target.closest('[data-cancel]');
+  if (j) openSheet(st.sel, +j.dataset.join);
+  if (c) { const it = myItems().find((x) => x.d === st.sel && x.s === +c.dataset.cancel); if (it) cancel([it.id]); }
+});
+
+// Saving my own document
+function setNotice(t, bad) { $('notice').textContent = t; $('notice').style.color = bad ? 'var(--rtx)' : 'var(--sub)'; $('notice').hidden = !t; if (bad) $('notice').dataset.err = '1'; else delete $('notice').dataset.err; }
+async function call(body) {
+  if (API.indexOf('https://script.google.com/') !== 0) throw new Error('API 주소가 아직 설정되지 않았어요');
+  const res = await fetch(API, { method: 'POST', headers: { 'content-type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' });
+  if (!res.ok) throw new Error('연결이 원활하지 않아요');
+  const data = await res.json();
+  if (data.error) { const err = new Error(data.error); err.server = true; err.auth = !!data.auth; throw err; }
+  return data;
+}
+const norm = (list) => (list || []).map((e) => ({ id: String(e.id), d: String(e.d), s: +e.s, t: e.t === 'p' ? 'p' : 'f', name: String(e.name || ''), mine: !!e.mine }));
+function apply(list) {
+  st.entries = norm(list);
+  st.ready = true; if ($('notice').dataset.err || $('notice').textContent === '불러오는 중…') setNotice('');
+  try { localStorage.setItem('relay-cache', JSON.stringify(st.entries)); } catch (e) {}
+  render();
+}
+const idBody = () => (hasId() ? { name: st.name, birth: st.birth } : {});
+// 서버 요청은 하나씩 차례로 보내고, 기다리는 동안에도 화면은 바로 바뀌어요
+let queue = Promise.resolve(), pending = 0;
+function enqueue(fn) { pending++; const p = queue.then(fn).finally(() => { pending--; }); queue = p.catch(() => {}); return p; }
+async function load() {
+  if (pending) return;
+  try {
+    const data = await call({ action: 'list', ...idBody() });
+    if (data.names) fillRoster(data.names);
+    if (!pending) apply(data.entries);
+  } catch (err) {
+    if (err.auth) { remember('', ''); return load(); }
+    if (!st.ready) setNotice(err.message === 'API 주소가 아직 설정되지 않았어요' ? err.message : '신청 현황을 불러오지 못했어요. 인터넷 연결을 확인하고 잠시 후 새로고침해 주세요.', true);
+  }
+}
+function send(body) {
+  return enqueue(async () => {
+    try { const data = await call(body); if (pending <= 1) apply(data.entries); return ''; }
+    catch (err) { if (err.auth && hasId()) remember('', ''); return err.server ? err.message : '저장하지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.'; }
+  });
+}
+// 이미 확인된 사람은 화면에 먼저 반영하고, 실패하면 되돌려요
+async function signup(slots, t, id) {
+  if (!(hasId() && id.name === st.name)) return send({ action: 'signup', ...id, t, slots });
+  const before = st.entries;
+  const add = slots.filter((x) => !isMine(x.d, x.s)).map((x, i) => ({ id: 'tmp' + Date.now() + i, d: x.d, s: x.s, t, name: id.name, mine: true }));
+  st.entries = before.map((e) => (e.mine && slots.some((x) => x.d === e.d && x.s === e.s) ? { ...e, t } : e)).concat(add);
+  render();
+  send({ action: 'signup', ...id, t, slots }).then((msg) => { if (msg) { st.entries = before; render(); setNotice(msg, true); } });
+  return '';
+}
+function cancel(ids) {
+  const before = st.entries, real = ids.filter((x) => !String(x).startsWith('tmp'));
+  st.entries = before.filter((e) => !ids.includes(e.id));
+  render();
+  if (!real.length) return;
+  send({ action: 'cancel', ...idBody(), ids: real }).then((msg) => { if (msg) { st.entries = before; render(); setNotice(msg, true); } });
+}
+function remember(n, b) { st.name = n; st.birth = b; try { localStorage.setItem('relay-name', n); localStorage.setItem('relay-birth', b); } catch (e) {} }
+function showId(p) {
+  const k = hasId();
+  if ($(p + 'Known')) { $(p + 'Known').hidden = !k; $(p + 'KnownName').textContent = st.name; }
+  $(p + 'Login').hidden = k && !!$(p + 'Known');
+  if (!k) { $(p + 'Name').value = st.name; $(p + 'Birth').value = ''; }
+}
+function readId(p, msgEl) {
+  if (hasId()) return { name: st.name, birth: st.birth };
+  const n = $(p + 'Name').value, b = $(p + 'Birth').value.trim();
+  if (!n) { msgEl.textContent = '이름을 골라 주세요'; $(p + 'Name').focus(); return null; }
+  if (!/^\d{6}$/.test(b)) { msgEl.textContent = '생년월일을 숫자 6자리로 입력해 주세요 (예: 940424)'; $(p + 'Birth').focus(); return null; }
+  return { name: n, birth: b };
+}
+for (const b of document.querySelectorAll('[data-change]')) b.addEventListener('click', () => {
+  remember('', ''); st.entries = st.entries.map((x) => ({ ...x, mine: false })); render(); showId('s'); showId('m');
+});
+function fillRoster(names) {
+  try { localStorage.setItem('relay-names', JSON.stringify(names)); } catch (e) {}
+  for (const sel of document.querySelectorAll('[data-roster]')) {
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">이름을 골라 주세요</option>' + names.map((n) => `<option>${esc(n)}</option>`).join('');
+    sel.value = cur || st.name;
+  }
+}
+
+// Single sheet
+function openSheet(k, s) {
+  st.target = { k, s }; st.sType = 'f';
+  const ps = slotMap()[k + '|' + s] || [];
+  $('sT').textContent = short(k) + ' · ' + TIMES[s];
+  $('sSub').textContent = ps.length ? '지금 ' + ps.length + '명이 작정했어요' : '아직 아무도 없어요. 첫 번째로 작정해 주세요';
+  showId('s'); $('sMsg').textContent = '';
+  setSeg('sType', 'f');
+  $('sheet').hidden = false;
+  setTimeout(() => (hasId() ? $('sGo') : !$('sName').value ? $('sName') : $('sBirth')).focus(), 50);
+}
+function closeSheet() { $('sheet').hidden = true; }
+function setSeg(id, t) { for (const b of $(id).querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.t === t)); }
+$('sType').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) { st.sType = b.dataset.t; setSeg('sType', st.sType); } });
+$('sX').addEventListener('click', closeSheet);
+$('sheet').addEventListener('click', (e) => { if (e.target === $('sheet')) closeSheet(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!$('sheet').hidden) closeSheet(); else closeViews(); } });
+$('sForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = readId('s', $('sMsg')); if (!id) return;
+  const wasKnown = hasId();
+  const { k, s } = st.target;
+  $('sGo').disabled = true; $('sGo').textContent = '확인하는 중…';
+  const msg = await signup([{ d: k, s }], st.sType, id);
+  $('sGo').disabled = false; $('sGo').textContent = '작정하기';
+  if (!msg) { remember(id.name, id.birth); render(); closeSheet(); setNotice(short(k) + ' ' + TIMES[s] + ' 작정했어요. 함께 기도해요!'); }
+  else { $('sMsg').textContent = msg; if (wasKnown && !hasId()) showId('s'); }
+});
+$('sMulti').addEventListener('click', () => {
+  const t = st.target; closeSheet();
+  st.mTime = t.s; st.picked = new Set([t.k]); openView('vMulti');
+});
+
+// Views
+function openView(id) {
+  $(id).hidden = false; document.body.style.overflow = 'hidden';
+  if (id === 'vMulti') { showId('m'); $('mMsg').textContent = ''; renderMulti(); }
+  if (id === 'vMine') renderMine();
+  $(id).scrollTop = 0; $(id).querySelector('.back').focus();
+}
+function closeViews() { $('vMulti').hidden = true; $('vMine').hidden = true; document.body.style.overflow = ''; }
+for (const b of document.querySelectorAll('[data-close]')) b.addEventListener('click', closeViews);
+$('goMulti').addEventListener('click', () => { st.picked = new Set(); openView('vMulti'); });
+$('goMine').addEventListener('click', () => openView('vMine'));
+
+// Multi
+$('mTime').innerHTML = TIMES.map((t, i) => `<button data-i="${i}">${t}</button>`).join('');
+$('mHeads').innerHTML = ['월', '화', '수', '목', '금', '토', '일'].map((w, i) => `<button class="whd" data-col="${i}" aria-label="${w}요일 전체 선택">${w}</button>`).join('');
+function renderMulti() {
+  const map = slotMap(), s = st.mTime;
+  for (const b of $('mTime').children) b.setAttribute('aria-pressed', String(+b.dataset.i === s));
+  setSeg('mType', st.mType);
+  $('mCal').innerHTML = cells.map((c) => {
+    const lab = c.m === 1 && c.day === 1 ? '1/1' : c.day;
+    if (!c.ok) return `<div class="mcell off"><span class="n">${lab}</span></div>`;
+    const done = isMine(c.key, s), on = st.picked.has(c.key);
+    const empty = !map[c.key + '|' + s];
+    return `<button class="mcell${done && !on ? ' done' : ''}" data-k="${c.key}" aria-pressed="${on}" aria-label="${c.m}월 ${c.day}일${done ? ', 이미 작정함' : ''}"><span class="n">${lab}</span><i style="background:${empty ? 'var(--ydot)' : 'transparent'}"></i></button>`;
+  }).join('');
+  for (const h of $('mHeads').children) {
+    const col = +h.dataset.col, keys = valid.filter((c) => c.col === col).map((c) => c.key);
+    h.classList.toggle('all', keys.length > 0 && keys.every((k) => st.picked.has(k)));
+    h.disabled = !keys.length; if (!keys.length) h.style.color = 'light-dark(#C4C4C8,#55565C)';
+  }
+  const n = st.picked.size;
+  $('mGo').textContent = n ? TIMES[s] + ' · ' + n + '일 작정하기' : '날짜를 골라 주세요';
+  $('mGo').disabled = !n;
+}
+$('mTime').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { st.mTime = +b.dataset.i; renderMulti(); } });
+$('mType').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) { st.mType = b.dataset.t; renderMulti(); } });
+$('mCal').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-k]'); if (!b) return;
+  st.picked.has(b.dataset.k) ? st.picked.delete(b.dataset.k) : st.picked.add(b.dataset.k); renderMulti();
+});
+$('mHeads').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-col]'); if (!b) return;
+  const keys = valid.filter((c) => c.col === +b.dataset.col).map((c) => c.key);
+  const all = keys.every((k) => st.picked.has(k));
+  for (const k of keys) all ? st.picked.delete(k) : st.picked.add(k);
+  renderMulti();
+});
+$('mClear').addEventListener('click', () => { st.picked.clear(); renderMulti(); });
+$('mGo').addEventListener('click', async () => {
+  const id = readId('m', $('mMsg')); if (!id) return;
+  const wasKnown = hasId();
+  const s = st.mTime, keys = [...st.picked];
+  $('mGo').disabled = true; $('mGo').textContent = '확인하는 중…';
+  const msg = await signup(keys.map((k) => ({ d: k, s })), st.mType, id);
+  if (!msg) { remember(id.name, id.birth); st.picked.clear(); closeViews(); render(); setNotice(TIMES[s] + ' ' + keys.length + '일 작정했어요. 함께 기도해요!'); }
+  else { $('mMsg').textContent = msg; if (wasKnown && !hasId()) showId('m'); renderMulti(); }
+});
+
+// Mine
+function renderMine() {
+  const known = hasId();
+  $('who').hidden = known; $('sumBox').hidden = !known; $('mineList').hidden = !known; $('logout').hidden = !known;
+  if (!known) { showId('w'); return; }
+  const items = myItems();
+  const nm = st.name;
+  $('mineT').textContent = nm ? nm + ' 님의 작정' : '내 작정';
+  const next = items.find((it) => byKey[it.d].d >= today);
+  $('mineNext').textContent = next ? short(next.d) + ' ' + TIMES[next.s] : items.length ? '모든 작정을 마쳤어요' : '아직 작정한 시간이 없어요';
+  const f = items.filter((it) => it.t !== 'p').length;
+  $('mineCnt').textContent = '총 ' + items.length + '회 · 금식 ' + f + ' · 식전기도 ' + (items.length - f);
+  $('mineList').innerHTML = items.length ? items.map((it) => `<div class="mrow"><span style="width:96px;font-weight:500">${short(it.d)}</span><span>${TIMES[it.s]}</span><span class="tag${it.t === 'p' ? ' p' : ''}">${it.t === 'p' ? '식전기도' : '금식'}</span><button class="btn red" style="margin-left:auto;min-width:56px;padding:0 10px;background:none" data-id="${esc(it.id)}">취소</button></div>`).join('')
+    : '<div class="mrow" style="color:var(--sub)">달력에서 날짜를 눌러 작정해 보세요</div>';
+}
+$('who').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = readId('w', $('wMsg')); if (!id) return;
+  $('wMsg').textContent = '확인하는 중…';
+  try {
+    const data = await call({ action: 'list', ...id });
+    remember(id.name, id.birth); $('wMsg').textContent = ''; apply(data.entries);
+  } catch (err) { $('wMsg').textContent = err.server ? err.message : '불러오지 못했어요. 잠시 후 다시 해 주세요.'; }
+});
+$('logout').addEventListener('click', () => {
+  remember('', ''); st.entries = st.entries.map((x) => ({ ...x, mine: false })); render(); renderMine();
+});
+$('mineList').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-id]'); if (!b) return;
+  cancel([b.dataset.id]);
+});
+
+render();
+
+// Load and keep fresh
+// 지난번에 본 현황을 먼저 보여 주고, 최신 현황으로 바로 바꿔요
+try {
+  const names = JSON.parse(localStorage.getItem('relay-names') || 'null'); if (Array.isArray(names)) fillRoster(names.map(String));
+  const cached = JSON.parse(localStorage.getItem('relay-cache') || 'null');
+  if (Array.isArray(cached)) { st.entries = norm(cached).filter((e) => !e.id.startsWith('tmp')); st.ready = true; setNotice(''); render(); }
+} catch (e) {}
+load();
+setInterval(() => { if (document.visibilityState === 'visible' && !pending) load(); }, 20000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(); });
+}
+</script>
+</body>
+</html>
