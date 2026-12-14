@@ -67,6 +67,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 
 <style>
 .cal{background:var(--card);border-radius:16px;padding:16px 10px 14px;display:flex;flex-direction:column;gap:8px}
+.mtabs{display:flex;gap:4px;background:var(--bg);padding:3px;border-radius:10px}.mtabs button{min-height:36px;padding:0 14px;border-radius:8px;font-size:15px;font-weight:500;color:var(--sub)}.mtabs button[aria-pressed=true]{background:var(--bbg);color:var(--btx);font-weight:700}
+.mtitle{font-size:15px;font-weight:700;padding:10px 6px 4px}
+.cell.blank{visibility:hidden}
 .calhead{display:flex;justify-content:space-between;align-items:center;padding:0 6px 4px;gap:8px;flex-wrap:wrap}
 .legend{display:flex;gap:10px;font-size:12px;color:var(--sub)}.legend span{display:flex;align-items:center;gap:4px}
 .dot{width:7px;height:7px;border-radius:99px;display:inline-block;flex:none}
@@ -81,7 +84,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .cell.mine .n{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
 </style>
 <section class="cal" aria-label="달력">
-  <div class="calhead"><b style="font-size:16px">12월 16일 – 1월 23일</b>
+  <div class="calhead"><div class="mtabs" id="mtabs"><button data-m="12" aria-pressed="true">2026년 12월</button><button data-m="1" aria-pressed="false">2027년 1월</button></div>
     <span class="legend"><span><i class="dot" style="background:var(--gdot)"></i>채워짐</span><span><i class="dot" style="border:1.5px solid var(--ydot)"></i>빈 시간</span></span></div>
   <div class="grid7"><span class="wd">월</span><span class="wd">화</span><span class="wd">수</span><span class="wd">목</span><span class="wd">금</span><span class="wd">토</span><span class="wd">일</span></div>
   <div class="grid7" id="cal"></div>
@@ -161,7 +164,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="lbl">② 날짜를 눌러 골라 주세요</span><button id="mClear" style="font-size:13px;color:var(--sub);min-height:32px">모두 해제</button></div>
     <div class="cal" style="padding:12px 10px">
       <div class="grid7" id="mHeads"></div>
-      <div class="grid7" id="mCal"></div>
+      <div id="mCal"></div>
     </div>
     <p class="hint">요일 이름을 누르면 그 요일이 한 번에 선택돼요 · <span style="color:var(--ydot)">●</span> 아직 비어 있는 날 · 초록 날짜는 이미 작정한 날</p>
   </div>
@@ -246,6 +249,9 @@ for (let i = 0; i < 42; i++) {
 }
 const valid = cells.filter((c) => c.ok);
 const byKey = Object.fromEntries(cells.map((c) => [c.key, c]));
+// 달별로 나누기: 그 달의 날짜가 들어 있는 주만 보여 주고, 다른 달 칸은 비워 둬요
+const weeks = Array.from({ length: 6 }, (_, w) => cells.slice(w * 7, w * 7 + 7));
+const monthCells = (m) => weeks.filter((wk) => wk.some((c) => c.m === m)).flat().map((c) => (c.m === m ? c : null));
 const label = (k) => { const c = byKey[k]; return c.m + '월 ' + c.day + '일 ' + DOWS[c.d.getDay()] + '요일'; };
 const short = (k) => { const c = byKey[k]; return c.m + '/' + c.day + ' (' + DOWS[c.d.getDay()] + ')'; };
 const order = (k) => byKey[k] ? byKey[k].d.getTime() : 0;
@@ -256,6 +262,7 @@ const st = {
   sel: (valid.find((c) => c.d >= today) || valid[0]).key,
   name: '', target: null, sType: 'f', mTime: 1, mType: 'f', picked: new Set()
 };
+st.month = byKey[st.sel].m;
 // 여기에 Apps Script 웹 앱 주소를 넣어 주세요 (…/exec 로 끝나는 주소)
 const API = 'https://script.google.com/macros/s/AKfycbzppbFKYHp2kV77s6IZzFPxzMiQkfKUC3tMoZL7gmejkm8V0LpTEplP0UpM847KPhuO/exec';
 st.birth = '';
@@ -293,8 +300,10 @@ function render() {
   const total = valid.length * 3, pct = Math.round(filled / total * 100);
   $('filled').textContent = filled; $('pct').textContent = pct + '%'; $('barI').style.width = pct + '%';
 
-  $('cal').innerHTML = cells.map((c) => {
-    const lab = c.m === 1 && c.day === 1 ? '1/1' : c.day;
+  for (const t of $('mtabs').children) t.setAttribute('aria-pressed', String(+t.dataset.m === st.month));
+  $('cal').innerHTML = monthCells(st.month).map((c) => {
+    if (!c) return '<div class="cell blank"></div>';
+    const lab = c.day;
     if (!c.ok) return `<div class="cell off"><span class="n">${lab}</span><small>${c.sun && c.d >= FIRST && c.d <= LAST ? '쉼' : ''}</small></div>`;
     const dots = [0, 1, 2].map((s) => `<i class="${map[c.key + '|' + s] ? 'on' : ''}"></i>`).join('');
     const mine = myItems().some((it) => it.d === c.key);
@@ -318,6 +327,13 @@ function render() {
   if (!$('vMine').hidden) renderMine();
 }
 
+$('mtabs').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-m]'); if (!b || +b.dataset.m === st.month) return;
+  st.month = +b.dataset.m;
+  const inMonth = valid.filter((c) => c.m === st.month);
+  st.sel = (inMonth.find((c) => c.d >= today) || inMonth[0]).key;
+  render();
+});
 $('cal').addEventListener('click', (e) => {
   const b = e.target.closest('[data-k]'); if (!b) return;
   st.sel = b.dataset.k; render();
@@ -461,13 +477,16 @@ function renderMulti() {
   const map = slotMap(), s = st.mTime;
   for (const b of $('mTime').children) b.setAttribute('aria-pressed', String(+b.dataset.i === s));
   setSeg('mType', st.mType);
-  $('mCal').innerHTML = cells.map((c) => {
-    const lab = c.m === 1 && c.day === 1 ? '1/1' : c.day;
+  const mcell = (c) => {
+    if (!c) return '<div class="mcell"></div>';
+    const lab = c.day;
     if (!c.ok) return `<div class="mcell off"><span class="n">${lab}</span></div>`;
     const done = isMine(c.key, s), on = st.picked.has(c.key);
     const empty = !map[c.key + '|' + s];
     return `<button class="mcell${done && !on ? ' done' : ''}" data-k="${c.key}" aria-pressed="${on}" aria-label="${c.m}월 ${c.day}일${done ? ', 이미 작정함' : ''}"><span class="n">${lab}</span><i style="background:${empty ? 'var(--ydot)' : 'transparent'}"></i></button>`;
-  }).join('');
+  };
+  $('mCal').innerHTML = [[12, '2026년 12월'], [1, '2027년 1월']].map(([m, t]) =>
+    `<div class="mtitle">${t}</div><div class="grid7">${monthCells(m).map(mcell).join('')}</div>`).join('');
   for (const h of $('mHeads').children) {
     const col = +h.dataset.col, keys = valid.filter((c) => c.col === col).map((c) => c.key);
     h.classList.toggle('all', keys.length > 0 && keys.every((k) => st.picked.has(k)));
