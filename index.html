@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#16171A);--ink:light-dark(#1C1C1E,#EDEDEF);--sub:light-dark(#5F6066,#A4A5AB);--card:light-dark(#F6F7F9,#212226);--line:light-dark(#D9DCE2,#3A3B40);
---gbg:light-dark(#EAF7EE,#1F3326);--gtx:light-dark(#1E6B3C,#9FD9B3);--gdot:#5DBB7F;--gchip:light-dark(#DDF3E4,#264232);
+--gbg:light-dark(#EAF7EE,#1F3326);--gtx:light-dark(#1E6B3C,#9FD9B3);--gdot:#5DBB7F;--gdk:light-dark(#2E8B57,#6FCF97);--gchip:light-dark(#DDF3E4,#264232);
 --ybg:light-dark(#FFF8DB,#33301F);--ytx:light-dark(#7A5A00,#E8CF83);--ybd:light-dark(#EBCB5E,#8A7535);--ydot:#E2B33A;--ycard:light-dark(#FFF5CC,#2E2B1C);
 --bbg:light-dark(#D7E5FF,#22324F);--btx:light-dark(#1F4A99,#B5CCF7);--rbg:light-dark(#FFE0E0,#3D2424);--rtx:light-dark(#B03636,#F0A9A9)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -81,11 +81,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .cell .ds i.on{background:var(--gdot);border-color:var(--gdot)}
 .cell.sel{background:var(--bbg);color:var(--btx)}
 .cell.off{color:light-dark(#C4C4C8,#55565C);font-weight:400}.cell.off .n{font-weight:400}.cell small{font-size:10px}
-.cell.mine .n{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.cell.mine{box-shadow:inset 0 0 0 2px var(--gdk);background:var(--gbg)}.cell.mine.sel{background:var(--bbg)}
+.cell .ds i.me{background:var(--btx);border-color:var(--btx)}
 </style>
 <section class="cal" aria-label="달력">
   <div class="calhead"><div class="mtabs" id="mtabs"><button data-m="12" aria-pressed="true">2026년 12월</button><button data-m="1" aria-pressed="false">2027년 1월</button></div>
-    <span class="legend"><span><i class="dot" style="background:var(--gdot)"></i>채워짐</span><span><i class="dot" style="border:1.5px solid var(--ydot)"></i>빈 시간</span></span></div>
+    <span class="legend"><span><i class="dot" style="background:var(--gdot)"></i>채워짐</span><span><i class="dot" style="border:1.5px solid var(--ydot)"></i>빈 시간</span><span><i class="dot" style="background:var(--btx)"></i>내 작정</span></span></div>
   <div class="grid7"><span class="wd">월</span><span class="wd">화</span><span class="wd">수</span><span class="wd">목</span><span class="wd">금</span><span class="wd">토</span><span class="wd">일</span></div>
   <div class="grid7" id="cal"></div>
 </section>
@@ -305,9 +306,9 @@ function render() {
     if (!c) return '<div class="cell blank"></div>';
     const lab = c.day;
     if (!c.ok) return `<div class="cell off"><span class="n">${lab}</span><small>${c.sun && c.d >= FIRST && c.d <= LAST ? '쉼' : ''}</small></div>`;
-    const dots = [0, 1, 2].map((s) => `<i class="${map[c.key + '|' + s] ? 'on' : ''}"></i>`).join('');
+    const dots = [0, 1, 2].map((s) => `<i class="${isMine(c.key, s) ? 'me' : map[c.key + '|' + s] ? 'on' : ''}"></i>`).join('');
     const mine = myItems().some((it) => it.d === c.key);
-    return `<button class="cell${c.key === st.sel ? ' sel' : ''}${mine ? ' mine' : ''}" data-k="${c.key}" aria-pressed="${c.key === st.sel}" aria-label="${c.m}월 ${c.day}일"><span class="n">${lab}</span><span class="ds">${dots}</span></button>`;
+    return `<button class="cell${c.key === st.sel ? ' sel' : ''}${mine ? ' mine' : ''}" data-k="${c.key}" aria-pressed="${c.key === st.sel}" aria-label="${c.m}월 ${c.day}일${mine ? ', 내 작정 있음' : ''}"><span class="n">${lab}</span><span class="ds">${dots}</span></button>`;
   }).join('');
 
   $('dayT').textContent = label(st.sel);
