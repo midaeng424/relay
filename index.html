@@ -151,7 +151,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <div>
     <div class="known" id="mKnown"><span style="color:var(--sub);font-size:14px">작정하는 사람</span><b id="mKnownName"></b><button type="button" class="chg" data-change>바꾸기</button></div>
     <div id="mLogin">
-      <label class="lbl" for="mName">이름</label><select class="field" id="mName" data-roster><option value="">이름을 골라 주세요</option></select>
+      <label class="lbl" for="mName">이름</label><input class="field" id="mName" maxlength="20" placeholder="예: 홍길동" autocomplete="name">
       <label class="lbl" for="mBirth" style="margin-top:12px">생년월일 6자리</label><input class="field" id="mBirth" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="예: 940424" autocomplete="off">
       <p class="hint">처음 한 번만 확인하면 이 휴대폰에서는 자동으로 기억돼요</p>
     </div>
@@ -179,7 +179,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <b style="font-size:17px">이름과 생년월일로 내 작정 불러오기</b>
     <div>
     <div id="wLogin">
-      <label class="lbl" for="wName">이름</label><select class="field" id="wName" data-roster><option value="">이름을 골라 주세요</option></select>
+      <label class="lbl" for="wName">이름</label><input class="field" id="wName" maxlength="20" placeholder="예: 홍길동" autocomplete="name">
       <label class="lbl" for="wBirth" style="margin-top:12px">생년월일 6자리</label><input class="field" id="wBirth" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="예: 940424" autocomplete="off">
       <p class="hint">처음 한 번만 확인하면 이 휴대폰에서는 자동으로 기억돼요</p>
     </div>
@@ -213,7 +213,7 @@ select.field{appearance:auto}
     <div>
     <div class="known" id="sKnown"><span style="color:var(--sub);font-size:14px">작정하는 사람</span><b id="sKnownName"></b><button type="button" class="chg" data-change>바꾸기</button></div>
     <div id="sLogin">
-      <label class="lbl" for="sName">이름</label><select class="field" id="sName" data-roster><option value="">이름을 골라 주세요</option></select>
+      <label class="lbl" for="sName">이름</label><input class="field" id="sName" maxlength="20" placeholder="예: 홍길동" autocomplete="name">
       <label class="lbl" for="sBirth" style="margin-top:12px">생년월일 6자리</label><input class="field" id="sBirth" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="예: 940424" autocomplete="off">
       <p class="hint">처음 한 번만 확인하면 이 휴대폰에서는 자동으로 기억돼요</p>
     </div>
@@ -392,8 +392,8 @@ function showId(p) {
 }
 function readId(p, msgEl) {
   if (hasId()) return { name: st.name, birth: st.birth };
-  const n = $(p + 'Name').value, b = $(p + 'Birth').value.trim();
-  if (!n) { msgEl.textContent = '이름을 골라 주세요'; $(p + 'Name').focus(); return null; }
+  const n = $(p + 'Name').value.replace(/\s+/g, ''), b = $(p + 'Birth').value.trim();
+  if (!n) { msgEl.textContent = '이름을 입력해 주세요'; $(p + 'Name').focus(); return null; }
   if (!/^\d{6}$/.test(b)) { msgEl.textContent = '생년월일을 숫자 6자리로 입력해 주세요 (예: 940424)'; $(p + 'Birth').focus(); return null; }
   return { name: n, birth: b };
 }
